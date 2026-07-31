@@ -1,0 +1,738 @@
+{% extends "base.html" %}
+
+{% block title %}SecureQR{% endblock %}
+
+{% block content %}
+
+<!-- ================= HERO SECTION ================= -->
+
+<section class="hero py-5">
+
+    <div class="container">
+
+        <div class="row align-items-center">
+
+            <!-- Left -->
+
+            <div class="col-lg-6">
+
+                <span class="badge bg-info text-dark px-3 py-2 mb-3">
+                    🛡 Military Grade QR Encryption
+                </span>
+
+                <h1 class="display-3 fw-bold mt-3">
+
+                    <span id="typing"></span>
+
+                </h1>
+
+                <p class="lead text-light mt-4">
+
+                    Protect confidential information using modern
+                    cryptography. Encrypt your messages, generate
+                    secure QR Codes and share them safely.
+
+                </p>
+
+                <div class="mt-4 d-flex flex-wrap gap-3">
+
+                    <a href="/encrypt" class="btn btn-info btn-lg px-4">
+
+                        <i class="fa-solid fa-lock"></i>
+
+                        Encrypt Now
+
+                    </a>
+
+                    <a href="/scan" class="btn glass-btn btn-lg px-4">
+
+                        <i class="fa-solid fa-qrcode"></i>
+
+                        Scan QR
+
+                    </a>
+
+                </div>
+
+                <!-- Hero Statistics -->
+
+                <div class="row text-center mt-5">
+
+                    <div class="col-4">
+
+                        <h2 class="counter text-info"
+                            data-target="256">0</h2>
+
+                        <p>AES Encryption</p>
+
+                    </div>
+
+                    <div class="col-4">
+
+                        <h2 class="counter text-info"
+                            data-target="100">0</h2>
+
+                        <p>Secure</p>
+
+                    </div>
+
+                    <div class="col-4">
+
+                        <h2 class="text-info">
+
+                            &lt;<span class="counter"
+                            data-target="1">0</span>s
+
+                        </h2>
+
+                        <p>Fast QR</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Right -->
+
+            <div class="col-lg-6 text-center mt-5 mt-lg-0">
+
+                <img src="{{ url_for('static', filename='images/hero-qr.png') }}"
+                     class="img-fluid hero-image"
+                     alt="SecureQR">
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= FEATURES ================= -->
+
+<section class="container py-5 reveal">
+
+    <div class="text-center mb-5">
+
+        <h2 class="gradient-text fw-bold">
+
+            Why Choose SecureQR?
+
+        </h2>
+
+        <p class="text-light">
+
+            Secure message sharing powered by
+            modern cryptography.
+
+        </p>
+
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+
+                    <i class="fa-solid fa-lock"></i>
+
+                </div>
+
+                <h4>Secure Encryption</h4>
+
+                <p>
+
+                    Protect your confidential
+                    messages using AES encryption.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+
+                    <i class="fa-solid fa-qrcode"></i>
+
+                </div>
+
+                <h4>QR Generator</h4>
+
+                <p>
+
+                    Generate beautiful encrypted
+                    QR Codes instantly.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+
+                    <i class="fa-solid fa-camera"></i>
+
+                </div>
+
+                <h4>Scan & Decode</h4>
+
+                <p>
+
+                    Upload QR image and decrypt
+                    using your password.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                </div>
+
+                <h4>Cyber Security</h4>
+
+                <p>
+
+                    Built with security-first
+                    architecture.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+
+<section class="container py-5 reveal">
+
+    <div class="text-center mb-5">
+
+        <h2 class="gradient-text fw-bold">
+            How SecureQR Works
+        </h2>
+
+        <p class="text-light">
+            Encrypt, Generate, Share and Decrypt in four simple steps.
+        </p>
+
+    </div>
+
+    <div class="row text-center g-4">
+
+        <div class="col-md-3">
+
+            <div class="work-card">
+
+                <div class="work-icon">
+                    📝
+                </div>
+
+                <h4>1. Enter</h4>
+
+                <p>
+                    Type your confidential message.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="work-card">
+
+                <div class="work-icon">
+                    🔒
+                </div>
+
+                <h4>2. Encrypt</h4>
+
+                <p>
+                    Secure your message with password encryption.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="work-card">
+
+                <div class="work-icon">
+                    📱
+                </div>
+
+                <h4>3. Generate QR</h4>
+
+                <p>
+                    Create a secure encrypted QR Code.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="work-card">
+
+                <div class="work-icon">
+                    🔓
+                </div>
+
+                <h4>4. Scan & Decode</h4>
+
+                <p>
+                    Upload QR and enter password to decrypt.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= PROJECT STATISTICS ================= -->
+
+<section class="container py-5 reveal">
+
+    <div class="text-center mb-5">
+
+        <h2 class="gradient-text fw-bold">
+
+            SecureQR Statistics
+
+        </h2>
+
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="stats-card text-center">
+
+                <i class="fa-solid fa-lock fa-2x mb-3"></i>
+
+                <h2 class="counter"
+                    data-target="256">0</h2>
+
+                <p>AES Encryption</p>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="stats-card text-center">
+
+                <i class="fa-solid fa-qrcode fa-2x mb-3"></i>
+
+                <h2 class="counter"
+                    data-target="500">0</h2>
+
+                <p>QR Generated</p>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="stats-card text-center">
+
+                <i class="fa-solid fa-user-shield fa-2x mb-3"></i>
+
+                <h2 class="counter"
+                    data-target="100">0</h2>
+
+                <p>Secure Sharing</p>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-3 col-md-6">
+
+            <div class="stats-card text-center">
+
+                <i class="fa-solid fa-bolt fa-2x mb-3"></i>
+
+                <h2>&lt;1s</h2>
+
+                <p>Fast Processing</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= CALL TO ACTION ================= -->
+
+<section class="container py-5 reveal">
+
+    <div class="cta-box text-center">
+
+        <h2 class="fw-bold">
+
+            Ready to Protect Your Messages?
+
+        </h2>
+
+        <p class="mt-3">
+
+            Experience secure communication using
+            encrypted QR technology.
+
+        </p>
+
+        <a href="/encrypt"
+           class="btn btn-info btn-lg px-5 mt-3">
+
+            <i class="fa-solid fa-lock"></i>
+
+            Start Encrypting
+
+        </a>
+
+    </div>
+
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+
+<section class="container py-5 reveal">
+
+    <div class="text-center mb-5">
+
+        <h2 class="gradient-text fw-bold">
+            What Users Say
+        </h2>
+
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+
+            <div class="testimonial-card">
+
+                <i class="fa-solid fa-user-secret fa-3x mb-3 text-info"></i>
+
+                <h5>Cyber Security Student</h5>
+
+                <p>
+                    "SecureQR makes sharing confidential
+                    information simple and secure."
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="testimonial-card">
+
+                <i class="fa-solid fa-user-graduate fa-3x mb-3 text-info"></i>
+
+                <h5>MCA Student</h5>
+
+                <p>
+                    "Very attractive UI with fast
+                    encryption and QR generation."
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="testimonial-card">
+
+                <i class="fa-solid fa-shield-halved fa-3x mb-3 text-info"></i>
+
+                <h5>Project Guide</h5>
+
+                <p>
+                    "Excellent implementation of
+                    Cryptography concepts."
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= TECHNOLOGY STACK ================= -->
+
+<section class="container py-5 reveal">
+
+    <div class="text-center mb-5">
+
+        <h2 class="gradient-text fw-bold">
+            Technology Stack
+        </h2>
+
+        <p class="text-light">
+            Technologies used to build SecureQR.
+        </p>
+
+    </div>
+
+    <div class="row g-4 text-center">
+
+        <div class="col-md-3">
+            <div class="feature-card">
+                <i class="fa-brands fa-python fa-3x text-info mb-3"></i>
+                <h4>Python</h4>
+                <p>Backend Development</p>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="feature-card">
+                <i class="fa-brands fa-html5 fa-3x text-danger mb-3"></i>
+                <h4>HTML5</h4>
+                <p>Responsive Structure</p>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="feature-card">
+                <i class="fa-brands fa-css3-alt fa-3x text-primary mb-3"></i>
+                <h4>CSS3</h4>
+                <p>Modern UI Design</p>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="feature-card">
+                <i class="fa-brands fa-js fa-3x text-warning mb-3"></i>
+                <h4>JavaScript</h4>
+                <p>Interactive Features</p>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= LIVE DASHBOARD ================= -->
+
+<section class="container py-5 reveal">
+
+    <div class="text-center mb-5">
+
+        <h2 class="gradient-text fw-bold">
+            Live Dashboard
+        </h2>
+
+        <p class="text-light">
+            SecureQR Activity Overview
+        </p>
+
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-3">
+
+            <div class="stats-card">
+
+                <i class="fa-solid fa-qrcode fa-3x mb-3"></i>
+
+                <h2 class="counter" data-target="1500">0</h2>
+
+                <p>Total QR Codes</p>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="stats-card">
+
+                <i class="fa-solid fa-lock fa-3x mb-3"></i>
+
+                <h2 class="counter" data-target="980">0</h2>
+
+                <p>Messages Encrypted</p>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="stats-card">
+
+                <i class="fa-solid fa-camera fa-3x mb-3"></i>
+
+                <h2 class="counter" data-target="820">0</h2>
+
+                <p>QR Scanned</p>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="stats-card">
+
+                <i class="fa-solid fa-users fa-3x mb-3"></i>
+
+                <h2 class="counter" data-target="350">0</h2>
+
+                <p>Active Users</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= FAQ ================= -->
+
+<section class="container py-5 reveal">
+
+    <div class="text-center mb-5">
+
+        <h2 class="gradient-text fw-bold">
+
+            Frequently Asked Questions
+
+        </h2>
+
+    </div>
+
+    <div class="accordion" id="faq">
+
+        <div class="accordion-item">
+
+            <h2 class="accordion-header">
+
+                <button class="accordion-button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#one">
+
+                    Is my message secure?
+
+                </button>
+
+            </h2>
+
+            <div id="one"
+                 class="accordion-collapse collapse show"
+                 data-bs-parent="#faq">
+
+                <div class="accordion-body">
+
+                    Yes. Messages are encrypted before
+                    QR Code generation.
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="accordion-item">
+
+            <h2 class="accordion-header">
+
+                <button class="accordion-button collapsed"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#two">
+
+                    Can I decrypt using password?
+
+                </button>
+
+            </h2>
+
+            <div id="two"
+                 class="accordion-collapse collapse"
+                 data-bs-parent="#faq">
+
+                <div class="accordion-body">
+
+                    Yes. Only the correct password
+                    decrypts the QR message.
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ================= FOOTER NOTE ================= -->
+
+<section class="container py-5">
+
+    <div class="text-center">
+
+        <h3 class="gradient-text">
+
+            SecureQR
+
+        </h3>
+
+        <p class="text-light">
+
+            Secure QR Encryption using Cryptography
+            & Cyber Security.
+
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}

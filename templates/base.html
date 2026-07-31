@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}SecureQR{% endblock %}</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<!-- ================= SUCCESS TOAST ================= -->
+
+<div class="toast-container position-fixed top-0 end-0 p-4">
+
+    <div id="successToast"
+         class="toast align-items-center text-bg-success border-0"
+         role="alert">
+
+        <div class="d-flex">
+
+            <div class="toast-body">
+
+                <i class="fa-solid fa-circle-check"></i>
+
+                Encryption Completed Successfully!
+
+            </div>
+
+            <button type="button"
+                    class="btn-close btn-close-white me-2 m-auto"
+                    data-bs-dismiss="toast">
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<body>
+
+ 
+
+<!-- Background Animation -->
+
+<div id="particles-js"></div>
+
+<div class="background-animation"></div>
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+
+    <div class="container">
+
+        <a class="navbar-brand fw-bold" href="/">
+            <i class="fa-solid fa-shield-halved"></i>
+            SecureQR
+        </a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu">
+
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+
+    <li class="nav-item">
+    <a id="navHome" class="nav-link {% if request.path=='/' %}active{% endif %}" href="/">
+        <i class="fa-solid fa-house"></i> Home
+    </a>
+</li>
+
+    <li class="nav-item">
+        <a class="nav-link {% if request.path=='/encrypt' %}active{% endif %}" href="/encrypt">
+            <i class="fa-solid fa-lock"></i> Encrypt
+        </a>
+    </li>
+
+    <li class="nav-item">
+        <a class="nav-link {% if request.path=='/scan' %}active{% endif %}" href="/scan">
+            <i class="fa-solid fa-qrcode"></i> Scan QR
+        </a>
+    </li>
+
+    <li class="nav-item">
+        <a class="nav-link {% if request.path=='/history' %}active{% endif %}" href="/history">
+            <i class="fa-solid fa-clock-rotate-left"></i> History
+        </a>
+    </li>
+
+    <li class="nav-item">
+        <a class="nav-link {% if request.path=='/about' %}active{% endif %}" href="/about">
+            <i class="fa-solid fa-circle-info"></i> About
+        </a>
+    </li>
+    
+
+</ul>
+
+        </div>
+          <li class="nav-item ms-lg-3">
+
+    <button id="themeToggle" class="btn btn-outline-info">
+
+        <i class="fa-solid fa-moon"></i>
+
+    </button>
+
+</li>
+
+    </div>
+  
+
+</nav>
+
+<!-- ================= PAGE CONTENT ================= -->
+
+{% block content %}
+{% endblock %}
+
+<!-- ================= FOOTER ================= -->
+
+<footer class="footer mt-5">
+
+    <div class="container">
+
+        <div class="row">
+
+            <div class="col-md-6">
+
+                <h4>
+                    <i class="fa-solid fa-shield-halved"></i>
+                    SecureQR
+                </h4>
+
+                <p>
+                    Protecting confidential information through
+                    secure QR Code Encryption.
+                </p>
+
+            </div>
+
+            <div class="col-md-6 text-md-end">
+
+                <p>
+                    <i class="fa-solid fa-code"></i>
+                    Developed for Cryptography & Cyber Security
+                </p>
+
+                <p>
+                    © 2026 SecureQR
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+
+<!-- Particles JS -->
+<script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+
+<!-- Custom JS -->
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+
+<!-- Success Toast -->
+<div class="toast-container position-fixed top-0 end-0 p-3">
+
+    <div id="liveToast"
+         class="toast align-items-center text-bg-success border-0"
+         role="alert">
+
+        <div class="d-flex">
+
+            <div class="toast-body" id="toastMessage">
+
+                Success!
+
+            </div>
+
+            <button
+                type="button"
+                class="btn-close btn-close-white me-2 m-auto"
+                data-bs-dismiss="toast">
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,188 @@
+{% extends "base.html" %}
+
+{% block title %}
+Encrypt Message
+{% endblock %}
+
+{% block content %}
+
+<!-- ================= PAGE HEADER ================= -->
+
+<section class="container py-5 text-center">
+
+    <h1 class="gradient-text display-4 fw-bold">
+
+        <i class="fa-solid fa-lock"></i>
+
+        Secure Message Encryption
+
+    </h1>
+
+    <p class="text-light mt-3">
+
+        Enter your confidential message and password to generate a secure encrypted QR Code.
+
+    </p>
+
+</section>
+
+<!-- ================= ENCRYPT FORM ================= -->
+
+<section class="container pb-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-lg-8">
+
+            <div class="feature-card p-5">
+
+                <form method="POST">
+
+                    <div class="mb-4">
+
+                        <label class="form-label">
+                            <i class="fa-solid fa-envelope"></i>
+                            Secret Message
+                        </label>
+
+                        <textarea
+                            class="form-control"
+                            name="message"
+                            rows="6"
+                            placeholder="Enter your confidential message..."
+                            required></textarea>
+
+                    </div>
+
+                    <div class="mb-4">
+
+                        <label class="form-label">
+                            <i class="fa-solid fa-key"></i>
+                            Password
+                        </label>
+
+                        <input
+                            type="password"
+                            class="form-control"
+                            name="password"
+                            placeholder="Enter Password"
+                            required>
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="btn btn-info btn-lg w-100">
+
+                        <i class="fa-solid fa-lock"></i>
+                        Encrypt & Generate QR
+
+                    </button>
+
+                </form>
+
+                {% if encrypted_text %}
+
+                <hr class="my-5">
+
+                <div class="text-center mb-4">
+
+                    <h3 class="gradient-text">
+
+                        <i class="fa-solid fa-shield-halved"></i>
+
+                        Encrypted Message
+
+                    </h3>
+
+                </div>
+
+                <textarea
+                    id="encryptedText"
+                    class="form-control"
+                    rows="5"
+                    readonly>{{ encrypted_text }}</textarea>
+
+                <div class="text-center mt-3">
+
+                    <button
+                        type="button"
+                        class="btn btn-outline-info"
+                        onclick="copyText()">
+
+                        <i class="fa-solid fa-copy"></i>
+
+                        Copy Message
+
+                    </button>
+
+                </div>
+
+                <hr class="my-5">
+
+                <div class="text-center">
+
+                    <h3 class="gradient-text">
+
+                        <i class="fa-solid fa-qrcode"></i>
+
+                        Generated QR Code
+
+                    </h3>
+
+                    <img
+                        src="{{ url_for('static', filename=qr_image) }}"
+                        alt="QR Code"
+                        class="img-fluid rounded shadow mt-4"
+                        style="max-width:250px;">
+
+                    <div class="mt-4">
+
+                        <a
+                            href="{{ url_for('static', filename=qr_image) }}"
+                            download
+                            class="btn btn-success">
+
+                            <i class="fa-solid fa-download"></i>
+
+                            Download QR Code
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <!-- Toast ONLY after encryption -->
+
+                <script>
+
+                showToast("✅ Encryption Completed Successfully!");
+
+                </script>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+
+function copyText(){
+
+    const text = document.getElementById("encryptedText");
+
+    navigator.clipboard.writeText(text.value);
+
+    showToast("📋 Encrypted Message Copied!");
+
+}
+
+</script>
+
+{% endblock %}
